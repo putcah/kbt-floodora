@@ -19,12 +19,9 @@ async function loadAssets(directory, prefix) {
     return [`${prefix}/${name}`, {type, body: bytes.toString("base64")}];
   })));
 }
-const [assets, adminAssets] = await Promise.all([
-  loadAssets("public", ""),
-  loadAssets("private", "/kelola-survei"),
-]);
+const assets = await loadAssets("public", "");
 const worker = await readFile(new URL("../worker.js", import.meta.url), "utf8");
 const output = new URL("../dist/server/", import.meta.url);
 await mkdir(output, {recursive: true});
 await writeFile(new URL("index.js", output),
-  `const assets = ${JSON.stringify(assets)};\nconst adminAssets = ${JSON.stringify(adminAssets)};\n${worker}`);
+  `const assets = ${JSON.stringify(assets)};\n${worker}`);

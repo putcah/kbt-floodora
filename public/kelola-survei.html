@@ -4,26 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://floodora-balikpapan-k2.lonegrebe16.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Kelola survei · Floodora</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <style>
-    main { max-width: 520px; margin: 8vh auto 0; }
-    .card { padding: clamp(20px, 5vw, 30px); }
-    .card p { color: var(--muted); font-size: 1.143rem; margin-bottom: 20px; }
-    .card a { font-size: 1rem; }
-    .card .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  </style>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
 </head>
 <body>
-  <main>
-    <section class="card" aria-labelledby="page-title">
-      <h1 id="page-title">Kelola survei Floodora</h1>
-      <p>Masuk dengan akun pemilik Floodora untuk melihat dan mengelola jawaban.</p>
-      <div class="links">
-        <a class="button primary" href="https://floodora-balikpapan-k2.lonegrebe16.chatgpt.site/kelola-survei" target="_top">Masuk sebagai pengelola</a>
-        <a class="button" href="./#rekap-survei">Lihat rekap publik</a>
+  <main class="manage">
+    <header class="manage-header">
+      <div>
+        <h1>Kelola survei Floodora</h1>
+        <p id="manage-caption">Masukkan kode akses pengelola Floodora.</p>
       </div>
+      <div class="manage-actions">
+        <a class="button" href="./#rekap-survei">Lihat rekap publik</a>
+        <button class="button" id="manage-logout" type="button" hidden>Keluar</button>
+      </div>
+    </header>
+    <form class="card manage-login" id="manage-login" method="post">
+      <label for="manage-code">Kode akses</label>
+      <input id="manage-code" type="password" autocomplete="current-password" maxlength="64" required>
+      <button class="button primary" id="manage-sign-in">Masuk</button>
+      <p class="manage-status" id="manage-login-status" role="status"></p>
+    </form>
+    <section id="manage-data" aria-label="Jawaban survei" hidden>
+      <p id="manage-status" class="manage-status" role="status"></p>
+      <div class="card manage-table" id="manage-table" role="region" aria-label="Daftar jawaban" tabindex="0" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nama panggilan</th>
+              <th scope="col">Jawaban</th>
+              <th scope="col">Waktu masuk</th>
+              <th scope="col">Status</th>
+              <th scope="col">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="manage-rows"></tbody>
+        </table>
+      </div>
+      <button class="button manage-more" id="manage-more" type="button" hidden>Muat jawaban lebih lama</button>
     </section>
   </main>
 </body>

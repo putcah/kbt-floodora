@@ -2,6 +2,22 @@
   max-width: 1040px;
   padding-block: clamp(24px, 5vw, 54px);
 }
+.manage-login { max-width: 420px; padding: 20px; }
+.manage-login label, .manage-login input { display: block; }
+.manage-login label { margin-bottom: 6px; font-weight: 800; }
+.manage-login input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid #afcedf;
+  border-radius: 9px;
+  font-size: 1.143rem;
+}
+.manage-login button { margin-top: 14px; }
+.manage-login .manage-status { margin: 10px 0 0; font-size: 1rem; }
+.manage-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .manage-header {
   display: flex;
   align-items: flex-start;
