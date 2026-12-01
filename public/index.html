@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1b2e">
+  <meta name="description" content="Floodora, dashboard pemantauan ketinggian air dan peringatan dini banjir di Balikpapan.">
+  <title>Floodora · Pemantauan Banjir</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="survey.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Ke konten utama</a>
+  <button class="scrim" id="scrim" aria-label="Tutup navigasi" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Bilah samping">
+    <a class="brand" href="#ringkasan" aria-label="Floodora, ringkasan">
+      <span class="brand-icon" data-icon="brand"></span>
+      <span><strong>Floodora<span class="brand-period">.</span></strong><small>Pemantauan banjir</small></span>
+    </a>
+    <div class="nav-wrap">
+      <p class="nav-label">PEMANTAUAN</p>
+      <nav aria-label="Navigasi utama">
+        <a href="#ringkasan" data-page="ringkasan"><span data-icon="grid"></span>Ringkasan</a>
+        <a href="#riwayat" data-page="riwayat"><span data-icon="history"></span>Riwayat data</a>
+        <a href="#pengaturan" data-page="pengaturan"><span data-icon="settings"></span>Pengaturan</a>
+        <a href="#panduan" data-page="panduan"><span data-icon="book"></span>Panduan sistem</a>
+        <a href="#rekap-survei" data-page="rekap-survei"><span data-icon="survey"></span>Rekap survei</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="side-device">
+        <span class="side-device-icon" data-icon="chip"></span>
+        <div><strong>Sensor FLD-01</strong><small id="sidebar-device">Perangkat simulasi</small></div>
+      </div>
+      <div class="sidebar-credit">Kelompok 2 · ITK</div>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-location">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Buka navigasi" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <span class="location-icon" data-icon="pin"></span>
+        <span>Balikpapan<span class="location-extra">, Kalimantan Timur</span></span>
+      </div>
+      <div class="mode-tag" id="mode-tag"><span></span><span id="mode-name">Data simulasi</span></div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <section id="ringkasan" class="page" aria-labelledby="summary-title">
+        <div class="page-head">
+          <div><h1 id="summary-title">Dashboard Pemantauan</h1><p>Pantau ketinggian air dan status peringatan Floodora.</p></div>
+          <button class="button refresh-button" id="refresh"><span data-icon="refresh"></span>Perbarui data</button>
+        </div>
+
+        <section class="hero" id="hero" data-tone="offline" aria-labelledby="hero-title">
+          <canvas id="hero-art" class="hero-art" aria-hidden="true"></canvas>
+          <div class="hero-body" aria-live="polite">
+            <div class="hero-eyebrow"><span></span>STATUS KETINGGIAN AIR</div>
+            <h2 id="hero-title">Menunggu data</h2>
+            <p id="hero-description">Pembacaan sensor akan tampil setelah data diterima.</p>
+            <div class="hero-meta" id="hero-meta"><span data-icon="clock"></span><span id="last-update">Menyiapkan pembacaan…</span></div>
+          </div>
+        </section>
+
+        <div class="stats">
+          <section class="card stat" aria-labelledby="height-label">
+            <span class="stat-icon blue" data-icon="droplet"></span>
+            <div>
+              <h2 id="height-label">Ketinggian air</h2>
+              <p class="metric"><span id="height-value">—</span> <small>cm</small></p>
+              <p class="stat-note" id="height-note">Dari dasar pengukuran</p>
+            </div>
+          </section>
+          <section class="card stat" aria-labelledby="distance-label">
+            <span class="stat-icon lilac" data-icon="ruler"></span>
+            <div>
+              <h2 id="distance-label">Jarak ke permukaan</h2>
+              <p class="metric"><span id="distance-value">—</span> <small>cm</small></p>
+              <p class="stat-note">Pembacaan sensor HC-SR04</p>
+            </div>
+          </section>
+          <section class="card stat" aria-labelledby="alarm-label">
+            <span class="stat-icon teal" id="alarm-icon" data-icon="bell"></span>
+            <div>
+              <h2 id="alarm-label">Alarm lokal</h2>
+              <p class="metric alarm-metric" id="alarm-value">—</p>
+              <p class="stat-note" id="alarm-note">Buzzer pada perangkat</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="dashboard-columns">
+          <section class="card chart-card" aria-labelledby="chart-title">
+            <div class="card-head chart-head">
+              <div><h2 id="chart-title">Tren ketinggian air</h2><p id="chart-subtitle">Riwayat pembacaan sensor (cm)</p></div>
+              <div class="segments" aria-label="Rentang waktu grafik">
+                <button type="button" data-period="6" aria-pressed="false">6 jam</button>
+                <button type="button" data-period="24" aria-pressed="true">24 jam</button>
+                <button type="button" data-period="168" aria-pressed="false">7 hari</button>
+              </div>
+            </div>
+            <div class="chart-area" id="chart-area">
+              <canvas id="chart" role="img" aria-label="Grafik tren ketinggian air"></canvas>
+              <div class="chart-empty" id="chart-empty" hidden>Belum ada pembacaan pada rentang ini.</div>
+              <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+            </div>
+            <div class="chart-legend"><span><i></i>Ketinggian air</span><span><i></i>Ambang waspada</span><span><i></i>Ambang bahaya</span></div>
+          </section>
+
+          <section class="card threshold-card" aria-labelledby="threshold-title">
+            <div class="card-head"><div><h2 id="threshold-title">Ambang peringatan</h2><p id="threshold-subtitle">Batas ketinggian air untuk simulasi.</p></div><span class="threshold-head-icon" data-icon="layers"></span></div>
+            <div class="threshold-list">
+              <div class="threshold-row safe"><div class="threshold-dot"></div><div><strong>Aman</strong><small>Di bawah ambang waspada</small></div><span id="range-safe">&lt; 50 cm</span></div>
+              <div class="threshold-row warn"><div class="threshold-dot"></div><div><strong>Waspada</strong><small>Air mencapai ambang waspada</small></div><span id="range-warn">50–&lt; 80 cm</span></div>
+              <div class="threshold-row danger"><div class="threshold-dot"></div><div><strong>Bahaya</strong><small>Air mencapai ambang bahaya</small></div><span id="range-danger">≥ 80 cm</span></div>
+            </div>
+            <a class="card-link" href="#pengaturan"><span data-icon="settings"></span>Atur ambang<span class="link-arrow" data-icon="arrow"></span></a>
+          </section>
+        </div>
+        <footer class="page-foot"><span><span data-icon="info"></span><span id="foot-caption">Pembacaan di halaman ini menggunakan data simulasi.</span></span><span>Waktu Indonesia Tengah (WITA)</span></footer>
+      </section>
+
+      <section id="riwayat" class="page" aria-labelledby="history-title" hidden>
+        <div class="page-head">
+          <div><h1 id="history-title">Riwayat Data</h1><p>Lihat pembacaan ketinggian air yang tersedia untuk sensor FLD-01.</p></div>
+          <button class="button refresh-button" id="export"><span data-icon="download"></span>Unduh CSV</button>
+        </div>
+        <div class="card history-card">
+          <div class="card-head">
+            <div><h2>Pembacaan sensor</h2><p id="history-description"></p></div>
+            <label class="select-label" for="history-period"><span class="sr-only">Rentang waktu</span><select id="history-period"><option value="6">6 jam terakhir</option><option value="24" selected>24 jam terakhir</option><option value="168">7 hari terakhir</option></select></label>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Waktu (WITA)</th><th>Ketinggian air</th><th>Jarak ke permukaan</th><th>Status air</th><th>Alarm lokal</th></tr></thead><tbody id="history-body"></tbody></table>
+          </div>
+          <div class="pagination"><span id="history-count"></span><div><button class="icon-button" id="history-prev" aria-label="Halaman sebelumnya"><span data-icon="left"></span></button><span id="history-page"></span><button class="icon-button" id="history-next" aria-label="Halaman berikutnya"><span data-icon="right"></span></button></div></div>
+        </div>
+        <footer class="page-foot"><span><span data-icon="info"></span>Status air pada riwayat dihitung dengan ambang dashboard saat ini.</span></footer>
+      </section>
+
+      <section id="pengaturan" class="page" aria-labelledby="settings-title" hidden>
+        <div class="page-head"><div><h1 id="settings-title">Pengaturan</h1><p>Sesuaikan kalibrasi sensor, ambang tampilan, dan sumber data.</p></div></div>
+        <form id="settings-form">
+          <div class="settings-grid">
+            <section class="card form-card" aria-labelledby="calibration-title">
+              <div class="card-head"><div><h2 id="calibration-title">Kalibrasi dan ambang</h2><p>Nilai awal merupakan contoh untuk demonstrasi.</p></div><span class="stat-icon blue" data-icon="ruler"></span></div>
+              <div class="form-fields">
+                <label>Tinggi pemasangan sensor <span class="field-input"><input id="sensor-height" name="sensorHeight" type="number" min="1" max="10000" step="0.1" required><span>cm</span></span><small>Jarak vertikal dari sensor ke dasar pengukuran.</small></label>
+                <label>Ambang waspada <span class="field-input"><input id="warning" name="warning" type="number" min="0.1" max="10000" step="0.1" required><span>cm</span></span></label>
+                <label>Ambang bahaya <span class="field-input"><input id="danger" name="danger" type="number" min="0.2" max="10000" step="0.1" required><span>cm</span></span></label>
+                <p class="form-hint"><span data-icon="info"></span>Ambang ini mengatur status di dashboard. Atur pemicu buzzer fisik melalui program ESP32.</p>
+              </div>
+            </section>
+            <section class="card form-card" aria-labelledby="source-title">
+              <div class="card-head"><div><h2 id="source-title">Sumber data</h2><p>Pilih simulasi atau hubungkan data telemetri.</p></div><span class="stat-icon teal" data-icon="wifi"></span></div>
+              <div class="form-fields">
+                <label>Mode pemantauan <select id="source-mode" name="source"><option value="demo">Data simulasi</option><option value="live">Telemetri langsung</option></select></label>
+                <div id="demo-fields">
+                  <label>Skenario simulasi <select id="scenario" name="scenario"><option value="safe">Aman</option><option value="warn">Waspada</option><option value="danger">Bahaya</option><option value="offline">Wi-Fi terputus</option></select><small>Skenario Wi-Fi terputus mempertahankan pembacaan terakhir.</small></label>
+                </div>
+                <div id="live-fields" hidden>
+                  <label>URL endpoint HTTPS <input id="endpoint" name="endpoint" type="url" placeholder="https://contoh.id/api/floodora" spellcheck="false"><small>Gunakan endpoint JSON dari gateway ThingsBoard yang mengizinkan akses CORS dari dashboard ini. Simpan token ThingsBoard di gateway.</small></label>
+                  <details class="endpoint-help">
+                    <summary>Format data telemetri</summary>
+                    <p>Kirim objek berikut atau larik objek untuk menyertakan riwayat. Gunakan waktu pengukuran aktual dalam milidetik Unix (<code>ts</code>) atau format ISO 8601 (<code>timestamp</code>). Kirim minimal <code>height_cm</code> atau <code>distance_cm</code>, ditambah <code>alarm</code> bila status buzzer tersedia.</p>
+                    <pre>{"ts": 1794974400000,
+ "height_cm": 34.2,
+ "distance_cm": 85.8,
+ "alarm": false}</pre>
+                    <p>Saat hanya jarak tersedia, dashboard menghitung tinggi air dari tinggi pemasangan dikurangi jarak. Data diperbarui setiap 15 detik dan ditandai kedaluwarsa setelah 2 menit.</p>
+                  </details>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="form-actions"><p id="form-status" role="status"></p><button class="button primary" type="submit"><span data-icon="check"></span>Simpan pengaturan</button></div>
+        </form>
+      </section>
+
+      <section id="panduan" class="page" aria-labelledby="guide-title" hidden>
+        <div class="page-head"><div><h1 id="guide-title">Panduan Sistem</h1><p>Cara kerja prototipe Floodora dan cara membaca pemantauan.</p></div></div>
+        <section class="card guide-card">
+          <div class="card-head"><div><h2>Alur pemantauan</h2><p>Rancangan Floodora, Bab 4.1.1 laporan Kelompok 2.</p></div></div>
+          <ol class="flow">
+            <li><span class="stat-icon blue" data-icon="ruler"></span><h3>Sensor HC-SR04</h3><p>Mengukur jarak dari posisi sensor ke permukaan air.</p></li>
+            <li><span class="stat-icon lilac" data-icon="chip"></span><h3>ESP32 &amp; buzzer</h3><p>Menghitung ketinggian dari posisi pemasangan dan memicu alarm lokal sesuai program.</p></li>
+            <li><span class="stat-icon teal" data-icon="wifi"></span><h3>Wi-Fi &amp; ThingsBoard</h3><p>Meneruskan telemetri agar pembacaan dapat dipantau dari jarak jauh.</p></li>
+            <li><span class="stat-icon blue" data-icon="grid"></span><h3>Dashboard Floodora</h3><p>Menampilkan pembacaan, tren, dan status berdasarkan ambang yang diatur.</p></li>
+          </ol>
+        </section>
+        <div class="settings-grid guide-details">
+          <section class="card guide-card"><h2>Saat koneksi terputus</h2><p>Dashboard menampilkan data terakhir beserta waktu pengukuran. Buzzer dirancang tetap bekerja selama ESP32 menerima daya. Status buzzer saat perangkat terputus tidak dapat dikonfirmasi dari dashboard.</p></section>
+          <section class="card guide-card"><h2>Saat pasokan daya terputus</h2><p>Rancangan awal memakai adaptor 5 V. Baterai cadangan masih merupakan opsi pengembangan. Pembacaan yang tidak terkirim saat terjadi gangguan hanya dapat dipulihkan jika perangkat memiliki penyimpanan sementara.</p></section>
+        </div>
+        <footer class="page-foot"><span><span data-icon="info"></span>Floodora merupakan prototipe pendukung kesiapsiagaan. Ikuti informasi resmi BPBD setempat.</span></footer>
+      </section>
+      <section id="rekap-survei" class="page" aria-labelledby="survey-results-title" hidden>
+        <div class="page-head survey-results-head">
+          <div><h1 id="survey-results-title">Rekap survei minat beli</h1><p>Apakah Anda berminat membeli produk ini?</p></div>
+          <button class="button" id="survey-refresh" type="button"><span data-icon="refresh"></span>Perbarui rekap</button>
+        </div>
+        <p id="survey-results-status" class="survey-results-status" role="status"></p>
+        <div class="survey-results-grid" id="survey-results-summary" hidden>
+          <article class="card survey-result">
+            <h2>Total jawaban</h2><p class="survey-number" id="survey-total"></p>
+          </article>
+          <article class="card survey-result">
+            <h2>Iya</h2><p class="survey-number" id="survey-yes"></p>
+            <p class="survey-share" id="survey-yes-share"></p>
+            <progress id="survey-yes-bar" class="survey-bar" max="100" value="0" aria-label="Persentase jawaban Iya"></progress>
+          </article>
+          <article class="card survey-result">
+            <h2>Tidak</h2><p class="survey-number" id="survey-no"></p>
+            <p class="survey-share" id="survey-no-share"></p>
+            <progress id="survey-no-bar" class="survey-bar survey-bar-no" max="100" value="0" aria-label="Persentase jawaban Tidak"></progress>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="survey-dialog" id="purchase-survey" aria-labelledby="survey-question">
+    <div class="survey-dialog-body">
+      <p class="survey-label"><span class="survey-mark" data-icon="survey"></span>Survei minat beli Floodora</p>
+      <h2 id="survey-question" tabindex="-1" autofocus>apakah anda berminat membeli produk ini?</h2>
+      <div class="survey-nickname">
+        <label for="survey-nickname">Nama panggilan <span>(opsional)</span></label>
+        <input type="text" id="survey-nickname" maxlength="60" autocomplete="nickname" aria-describedby="survey-nickname-privacy">
+        <p id="survey-nickname-privacy">Nama hanya terlihat oleh pengelola survei.</p>
+      </div>
+      <div class="survey-choices">
+        <button class="button" type="button" data-survey-answer="iya">Iya</button>
+        <button class="button" type="button" data-survey-answer="tidak">Tidak</button>
+      </div>
+      <p class="survey-submit-status" id="survey-submit-status" role="status" hidden></p>
+      <button class="survey-skip" id="survey-skip" type="button">Lewati survei</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

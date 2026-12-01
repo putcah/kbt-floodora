@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola survei · Floodora</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/kelola-survei/admin.css">
+  <script type="module" src="/kelola-survei/admin.js"></script>
+</head>
+<body>
+  <main class="manage">
+    <header class="manage-header">
+      <div>
+        <h1>Kelola survei Floodora</h1>
+        <p>Rekap publik menghitung jawaban berstatus Aktif.</p>
+      </div>
+      <a class="button" href="https://floodora-balikpapan-itk.deed.page/#rekap-survei">Lihat rekap publik</a>
+    </header>
+    <p id="manage-status" class="manage-status" role="status">Memuat jawaban…</p>
+    <div class="card manage-table" id="manage-table" role="region" aria-label="Daftar jawaban" tabindex="0" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nama panggilan</th>
+            <th scope="col">Jawaban</th>
+            <th scope="col">Waktu masuk</th>
+            <th scope="col">Status</th>
+            <th scope="col">Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="manage-rows"></tbody>
+      </table>
+    </div>
+    <button class="button manage-more" id="manage-more" type="button" hidden>Muat jawaban lebih lama</button>
+  </main>
+</body>
+</html>
