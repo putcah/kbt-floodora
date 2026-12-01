@@ -26,10 +26,28 @@ export function mountSurvey(notify) {
   const dialog = get("purchase-survey");
   const status = get("survey-submit-status");
   const nickname = get("survey-nickname");
+  const openButton = get("survey-open");
   const skip = get("survey-skip");
+  const choicesGroup = get("survey-choices");
   const choices = [...dialog.querySelectorAll("[data-survey-answer]")];
   let vote = loadVote();
   let submitting = false;
+  let openedByButton = false;
+
+  function openSurvey(manual) {
+    if (!vote?.answered) vote = loadVote() ?? vote;
+    const answered = vote?.answered === true;
+    get("survey-nickname-field").hidden = answered;
+    choicesGroup.hidden = answered;
+    status.removeAttribute("data-error");
+    status.hidden = !answered;
+    status.textContent = answered ? "Jawaban dari browser ini sudah tersimpan." : "";
+    skip.textContent = answered ? "Tutup" : "Lewati survei";
+    if (!dialog.open) {
+      openedByButton = manual;
+      dialog.showModal();
+    }
+  }
 
   function setSubmitting(busy) {
     submitting = busy;
@@ -38,6 +56,12 @@ export function mountSurvey(notify) {
 
   async function submit(event) {
     if (submitting) return;
+    if (!vote?.answered) vote = loadVote() ?? vote;
+    if (vote?.answered) {
+      openSurvey(openedByButton);
+      skip.focus();
+      return;
+    }
     const button = event.currentTarget;
     const answer = button.dataset.surveyAnswer;
     if (!vote) {
@@ -57,7 +81,8 @@ export function mountSurvey(notify) {
         signal: AbortSignal.timeout(10000),
       });
       if (!response.ok) throw new Error("Survey submission failed");
-      saveVote({...vote, answered: true});
+      vote = {...vote, answered: true};
+      saveVote(vote);
       dialog.close();
       notify("Terima kasih. Jawaban Anda sudah tersimpan.");
     } catch {
@@ -69,14 +94,17 @@ export function mountSurvey(notify) {
     }
   }
 
+  openButton.addEventListener("click", () => openSurvey(true));
   for (const button of choices) button.addEventListener("click", submit);
   skip.addEventListener("click", () => dialog.close());
   dialog.addEventListener("cancel", event => {
     if (submitting) event.preventDefault();
   });
-  dialog.addEventListener("close", () => get("content").focus({preventScroll: true}));
+  dialog.addEventListener("close", () => {
+    (openedByButton ? openButton : get("content")).focus({preventScroll: true});
+  });
   get("survey-refresh").addEventListener("click", refreshSurveyResults);
-  if (!vote?.answered && location.hash !== "#rekap-survei") dialog.showModal();
+  if (!vote?.answered && location.hash !== "#rekap-survei") openSurvey(false);
 }
 
 export async function refreshSurveyResults() {

@@ -1,3 +1,5 @@
+.summary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#survey-open { min-height: 40px; font-size: 1rem; }
 .survey-dialog {
   width: min(440px, calc(100% - 32px));
   max-height: calc(100% - 32px);

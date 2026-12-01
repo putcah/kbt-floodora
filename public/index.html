@@ -52,7 +52,10 @@
       <section id="ringkasan" class="page" aria-labelledby="summary-title">
         <div class="page-head">
           <div><h1 id="summary-title">Dashboard Pemantauan</h1><p>Pantau ketinggian air dan status peringatan Floodora.</p></div>
-          <button class="button refresh-button" id="refresh"><span data-icon="refresh"></span>Perbarui data</button>
+          <div class="summary-actions">
+            <button class="button primary" id="survey-open" type="button" aria-haspopup="dialog" aria-controls="purchase-survey"><span data-icon="survey"></span>Survei minat beli</button>
+            <button class="button refresh-button" id="refresh"><span data-icon="refresh"></span>Perbarui data</button>
+          </div>
         </div>
 
         <section class="hero" id="hero" data-tone="offline" aria-labelledby="hero-title">
@@ -225,12 +228,12 @@
     <div class="survey-dialog-body">
       <p class="survey-label"><span class="survey-mark" data-icon="survey"></span>Survei minat beli Floodora</p>
       <h2 id="survey-question" tabindex="-1" autofocus>apakah anda berminat membeli produk ini?</h2>
-      <div class="survey-nickname">
+      <div class="survey-nickname" id="survey-nickname-field">
         <label for="survey-nickname">Nama panggilan <span>(opsional)</span></label>
         <input type="text" id="survey-nickname" maxlength="60" autocomplete="nickname" aria-describedby="survey-nickname-privacy">
         <p id="survey-nickname-privacy">Nama hanya terlihat oleh pengelola survei.</p>
       </div>
-      <div class="survey-choices">
+      <div class="survey-choices" id="survey-choices">
         <button class="button" type="button" data-survey-answer="iya">Iya</button>
         <button class="button" type="button" data-survey-answer="tidak">Tidak</button>
       </div>
